@@ -75,11 +75,13 @@ class CartService {
 async addItem(productId, quantity = 1, variantId = null) {
   try {
     this.loading = true;
-    const response = await ApiService.cart.addItem({ 
-      productId, 
-      quantity: parseInt(quantity), 
-      variantId 
-    });
+    // Only include variantId when it is actually provided (avoid sending null,
+    // which fails express-validator's isString() check on the backend).
+    const payload = { productId, quantity: parseInt(quantity) };
+    if (variantId) {
+      payload.variantId = variantId;
+    }
+    const response = await ApiService.cart.addItem(payload);
     this.cart = response.data.data;
     this.updateBadge();
     this.notifyListeners();
