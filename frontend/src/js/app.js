@@ -422,10 +422,17 @@ async initModules() {
         this.navigateTo('login');
     }
 
-    /**
-     * Handle Add to Cart
+/**
+     * Handle Add to Cart (with in-flight guard to prevent duplicate submissions)
      */
     async handleAddToCart(productId, quantity = 1) {
+        // Guard against duplicate/rapid clicks on the same product
+        if (this._addingToCart && this._addingToCart.has(productId)) {
+            return;
+        }
+        if (!this._addingToCart) this._addingToCart = new Set();
+        this._addingToCart.add(productId);
+
         try {
             const result = await cartService.addItem(productId, quantity);
             if (result.success) {
@@ -435,6 +442,9 @@ async initModules() {
         } catch (error) {
             console.error('Add to cart error:', error);
             showNotification('Failed to add to cart. Please try again.', 'error');
+        } finally {
+            // Always release the guard once the request settles
+            this._addingToCart.delete(productId);
         }
     }
 

@@ -4439,3 +4439,130 @@
 {"level":"http","message":"GET /api/products?sortBy=createdAt&sortOrder=desc&search=&page=1&limit=20 304 - - 11.956 ms","timestamp":"2026-08-08 23:43:05:435"}
 {"level":"debug","message":"Cache hit: cache:products:list:{\"sortBy\":\"createdAt\",\"sortOrder\":\"desc\",\"search\":\"\",\"page\":1,\"limit\":20}","timestamp":"2026-08-08 23:43:05:435"}
 {"level":"http","message":"GET /api/products?sortBy=createdAt&sortOrder=desc&search=&page=1&limit=20 304 - - 8.304 ms","timestamp":"2026-08-08 23:43:05:435"}
+{"level":"debug","message":"Cache miss: cache:products:list:{\"category\":\"7e0fb634-5743-44cb-9da6-6324c9117a2a\",\"sortBy\":\"createdAt\",\"sortOrder\":\"desc\",\"search\":\"\",\"page\":1,\"limit\":20}","timestamp":"2026-08-08 23:52:41:5241"}
+{"level":"http","message":"GET /api/products?category=7e0fb634-5743-44cb-9da6-6324c9117a2a&sortBy=createdAt&sortOrder=desc&search=&page=1&limit=20 304 - - 119.751 ms","timestamp":"2026-08-08 23:52:42:5242"}
+{"level":"debug","message":"Cache hit: cache:products:list:{\"category\":\"7e0fb634-5743-44cb-9da6-6324c9117a2a\",\"sortBy\":\"createdAt\",\"sortOrder\":\"desc\",\"search\":\"\",\"page\":1,\"limit\":20}","timestamp":"2026-08-08 23:52:42:5242"}
+{"level":"http","message":"GET /api/products?category=7e0fb634-5743-44cb-9da6-6324c9117a2a&sortBy=createdAt&sortOrder=desc&search=&page=1&limit=20 304 - - 5.726 ms","timestamp":"2026-08-08 23:52:42:5242"}
+{"level":"debug","message":"Cache hit: cache:products:list:{\"category\":\"7e0fb634-5743-44cb-9da6-6324c9117a2a\",\"sortBy\":\"createdAt\",\"sortOrder\":\"desc\",\"search\":\"\",\"page\":1,\"limit\":20}","timestamp":"2026-08-08 23:52:42:5242"}
+{"level":"http","message":"GET /api/products?category=7e0fb634-5743-44cb-9da6-6324c9117a2a&sortBy=createdAt&sortOrder=desc&search=&page=1&limit=20 304 - - 4.822 ms","timestamp":"2026-08-08 23:52:42:5242"}
+{"level":"debug","message":"Cache miss: cache:products:list:{\"category\":\"d7bdbfd7-a2b9-4e91-9c52-f945fe86e5f6\",\"sortBy\":\"createdAt\",\"sortOrder\":\"desc\",\"search\":\"\",\"page\":1,\"limit\":20}","timestamp":"2026-08-08 23:52:44:5244"}
+{"level":"http","message":"GET /api/products?category=d7bdbfd7-a2b9-4e91-9c52-f945fe86e5f6&sortBy=createdAt&sortOrder=desc&search=&page=1&limit=20 200 23818 - 49.676 ms","timestamp":"2026-08-08 23:52:44:5244"}
+{"level":"debug","message":"Cache hit: cache:products:list:{\"category\":\"d7bdbfd7-a2b9-4e91-9c52-f945fe86e5f6\",\"sortBy\":\"createdAt\",\"sortOrder\":\"desc\",\"search\":\"\",\"page\":1,\"limit\":20}","timestamp":"2026-08-08 23:52:44:5244"}
+{"level":"http","message":"GET /api/products?category=d7bdbfd7-a2b9-4e91-9c52-f945fe86e5f6&sortBy=createdAt&sortOrder=desc&search=&page=1&limit=20 304 - - 4.621 ms","timestamp":"2026-08-08 23:52:44:5244"}
+{"level":"debug","message":"Cache hit: cache:products:list:{\"category\":\"d7bdbfd7-a2b9-4e91-9c52-f945fe86e5f6\",\"sortBy\":\"createdAt\",\"sortOrder\":\"desc\",\"search\":\"\",\"page\":1,\"limit\":20}","timestamp":"2026-08-08 23:52:44:5244"}
+{"level":"http","message":"GET /api/products?category=d7bdbfd7-a2b9-4e91-9c52-f945fe86e5f6&sortBy=createdAt&sortOrder=desc&search=&page=1&limit=20 304 - - 5.467 ms","timestamp":"2026-08-08 23:52:44:5244"}
+{"ip":"::1","level":"warn","message":"Authentication failed: No token provided","method":"POST","path":"/items","timestamp":"2026-08-08 23:52:47:5247"}
+{"level":"http","message":"POST /api/cart/items 401 113 - 1.558 ms","timestamp":"2026-08-08 23:52:47:5247"}
+{"ip":"::1","level":"warn","message":"Authentication failed: No token provided","method":"POST","path":"/items","timestamp":"2026-08-08 23:52:47:5247"}
+{"level":"http","message":"POST /api/cart/items 401 113 - 1.346 ms","timestamp":"2026-08-08 23:52:47:5247"}
+{"level":"http","message":"GET /api/products/categories 304 - - 17.505 ms","timestamp":"2026-08-08 23:52:48:5248"}
+{"level":"http","message":"GET /api/products/categories 304 - - 15.028 ms","timestamp":"2026-08-08 23:52:48:5248"}
+{"level":"debug","message":"Cache miss: cache:products:list:{\"sortBy\":\"createdAt\",\"sortOrder\":\"desc\",\"search\":\"\",\"page\":1,\"limit\":20}","timestamp":"2026-08-08 23:52:48:5248"}
+{"level":"http","message":"GET /api/products?sortBy=createdAt&sortOrder=desc&search=&page=1&limit=20 304 - - 98.131 ms","timestamp":"2026-08-08 23:52:48:5248"}
+{"level":"debug","message":"Cache hit: cache:products:list:{\"sortBy\":\"createdAt\",\"sortOrder\":\"desc\",\"search\":\"\",\"page\":1,\"limit\":20}","timestamp":"2026-08-08 23:52:49:5249"}
+{"level":"http","message":"GET /api/products?sortBy=createdAt&sortOrder=desc&search=&page=1&limit=20 304 - - 20.134 ms","timestamp":"2026-08-08 23:52:49:5249"}
+{"level":"http","message":"GET /api/products/featured?limit=8 304 - - 13.680 ms","timestamp":"2026-08-08 23:52:49:5249"}
+{"level":"http","message":"GET /api/products/featured?limit=8 304 - - 13.574 ms","timestamp":"2026-08-08 23:52:49:5249"}
+{"level":"http","message":"GET /api/auth/google 302 0 - 1.077 ms","timestamp":"2026-08-08 23:53:04:534"}
+{"level":"http","message":"GET /api/auth/google 302 0 - 0.778 ms","timestamp":"2026-08-08 23:53:04:534"}
+{"level":"http","message":"GET /api/auth/google 302 0 - 1.120 ms","timestamp":"2026-08-08 23:53:04:534"}
+{"level":"info","message":"Google OAuth user: dayen0938@gmail.com (6e8408db-8da7-45e7-8f1c-bd165a9624f5)","timestamp":"2026-08-08 23:53:21:5321"}
+{"level":"http","message":"GET /api/auth/google/callback?iss=https%3A%2F%2Faccounts.google.com&code=4%2F0AXEQxICF3Fm92EysexA13Xab9mkGTrpzZHPmPjN0mEUPzagVQ2kYl9yNP_0odNG07_2A_A&scope=email+profile+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.profile+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.email+openid&authuser=1&prompt=consent 302 257 - 1847.134 ms","timestamp":"2026-08-08 23:53:21:5321"}
+{"level":"http","message":"GET /api/products/categories 304 - - 52.011 ms","timestamp":"2026-08-08 23:53:22:5322"}
+{"level":"debug","message":"Cache hit: cache:products:list:{\"sortBy\":\"createdAt\",\"sortOrder\":\"desc\",\"search\":\"\",\"page\":1,\"limit\":20}","timestamp":"2026-08-08 23:53:22:5322"}
+{"level":"http","message":"GET /api/products?sortBy=createdAt&sortOrder=desc&search=&page=1&limit=20 304 - - 3.657 ms","timestamp":"2026-08-08 23:53:22:5322"}
+{"level":"http","message":"GET /api/products/categories 304 - - 14.728 ms","timestamp":"2026-08-08 23:53:22:5322"}
+{"level":"debug","message":"Cache hit: cache:products:list:{\"sortBy\":\"createdAt\",\"sortOrder\":\"desc\",\"search\":\"\",\"page\":1,\"limit\":20}","timestamp":"2026-08-08 23:53:22:5322"}
+{"level":"http","message":"GET /api/products?sortBy=createdAt&sortOrder=desc&search=&page=1&limit=20 304 - - 7.210 ms","timestamp":"2026-08-08 23:53:22:5322"}
+{"level":"http","message":"GET /api/products/featured?limit=8 304 - - 14.514 ms","timestamp":"2026-08-08 23:53:22:5322"}
+{"level":"http","message":"GET /api/products/featured?limit=8 304 - - 11.431 ms","timestamp":"2026-08-08 23:53:23:5323"}
+{"level":"http","message":"POST /api/auth/social-login 200 859 - 11.860 ms","timestamp":"2026-08-08 23:53:23:5323"}
+{"level":"http","message":"POST /api/auth/social-login 200 859 - 18.365 ms","timestamp":"2026-08-08 23:53:23:5323"}
+{"email":"dayen0938@gmail.com","ip":"::1","level":"info","message":"Authentication successful","method":"GET","path":"/","role":"customer","timestamp":"2026-08-08 23:53:23:5323","userId":"6e8408db-8da7-45e7-8f1c-bd165a9624f5"}
+{"level":"http","message":"GET /api/cart 200 363 - 856.241 ms","timestamp":"2026-08-08 23:53:23:5323"}
+{"email":"dayen0938@gmail.com","ip":"::1","level":"info","message":"Authentication successful","method":"GET","path":"/","role":"customer","timestamp":"2026-08-08 23:53:23:5323","userId":"6e8408db-8da7-45e7-8f1c-bd165a9624f5"}
+{"level":"http","message":"GET /api/cart 304 - - 22.890 ms","timestamp":"2026-08-08 23:53:23:5323"}
+{"email":"dayen0938@gmail.com","ip":"::1","level":"info","message":"Authentication successful","method":"GET","path":"/","role":"customer","timestamp":"2026-08-08 23:53:24:5324","userId":"6e8408db-8da7-45e7-8f1c-bd165a9624f5"}
+{"count":0,"level":"info","message":"Wishlist retrieved","timestamp":"2026-08-08 23:53:24:5324","userId":"6e8408db-8da7-45e7-8f1c-bd165a9624f5"}
+{"level":"http","message":"GET /api/wishlist 304 - - 17.434 ms","timestamp":"2026-08-08 23:53:24:5324"}
+{"email":"dayen0938@gmail.com","ip":"::1","level":"info","message":"Authentication successful","method":"GET","path":"/","role":"customer","timestamp":"2026-08-08 23:53:24:5324","userId":"6e8408db-8da7-45e7-8f1c-bd165a9624f5"}
+{"count":0,"level":"info","message":"Wishlist retrieved","timestamp":"2026-08-08 23:53:24:5324","userId":"6e8408db-8da7-45e7-8f1c-bd165a9624f5"}
+{"level":"http","message":"GET /api/wishlist 304 - - 16.285 ms","timestamp":"2026-08-08 23:53:24:5324"}
+{"email":"dayen0938@gmail.com","ip":"::1","level":"info","message":"Authentication successful","method":"GET","path":"/","role":"customer","timestamp":"2026-08-08 23:53:24:5324","userId":"6e8408db-8da7-45e7-8f1c-bd165a9624f5"}
+{"level":"http","message":"GET /api/orders?page=1&limit=10 304 - - 236.905 ms","timestamp":"2026-08-08 23:53:24:5324"}
+{"email":"dayen0938@gmail.com","ip":"::1","level":"info","message":"Authentication successful","method":"GET","path":"/","role":"customer","timestamp":"2026-08-08 23:53:24:5324","userId":"6e8408db-8da7-45e7-8f1c-bd165a9624f5"}
+{"level":"http","message":"GET /api/orders?page=1&limit=10 304 - - 14.281 ms","timestamp":"2026-08-08 23:53:24:5324"}
+{"email":"dayen0938@gmail.com","ip":"::1","level":"info","message":"Authentication successful","method":"GET","path":"/profile","role":"customer","timestamp":"2026-08-08 23:53:26:5326","userId":"6e8408db-8da7-45e7-8f1c-bd165a9624f5"}
+{"level":"http","message":"GET /api/auth/profile 200 881 - 133.633 ms","timestamp":"2026-08-08 23:53:26:5326"}
+{"email":"dayen0938@gmail.com","ip":"::1","level":"info","message":"Authentication successful","method":"GET","path":"/profile","role":"customer","timestamp":"2026-08-08 23:53:26:5326","userId":"6e8408db-8da7-45e7-8f1c-bd165a9624f5"}
+{"email":"dayen0938@gmail.com","ip":"::1","level":"info","message":"Authentication successful","method":"GET","path":"/","role":"customer","timestamp":"2026-08-08 23:53:26:5326","userId":"6e8408db-8da7-45e7-8f1c-bd165a9624f5"}
+{"level":"http","message":"GET /api/auth/profile 200 881 - 26.968 ms","timestamp":"2026-08-08 23:53:26:5326"}
+{"level":"http","message":"GET /api/cart 304 - - 34.258 ms","timestamp":"2026-08-08 23:53:26:5326"}
+{"email":"dayen0938@gmail.com","ip":"::1","level":"info","message":"Authentication successful","method":"GET","path":"/","role":"customer","timestamp":"2026-08-08 23:53:26:5326","userId":"6e8408db-8da7-45e7-8f1c-bd165a9624f5"}
+{"email":"dayen0938@gmail.com","ip":"::1","level":"info","message":"Authentication successful","method":"GET","path":"/","role":"customer","timestamp":"2026-08-08 23:53:26:5326","userId":"6e8408db-8da7-45e7-8f1c-bd165a9624f5"}
+{"level":"http","message":"GET /api/cart 304 - - 24.426 ms","timestamp":"2026-08-08 23:53:26:5326"}
+{"count":0,"level":"info","message":"Wishlist retrieved","timestamp":"2026-08-08 23:53:26:5326","userId":"6e8408db-8da7-45e7-8f1c-bd165a9624f5"}
+{"level":"http","message":"GET /api/wishlist 304 - - 236.026 ms","timestamp":"2026-08-08 23:53:26:5326"}
+{"email":"dayen0938@gmail.com","ip":"::1","level":"info","message":"Authentication successful","method":"GET","path":"/","role":"customer","timestamp":"2026-08-08 23:53:26:5326","userId":"6e8408db-8da7-45e7-8f1c-bd165a9624f5"}
+{"email":"dayen0938@gmail.com","ip":"::1","level":"info","message":"Authentication successful","method":"GET","path":"/","role":"customer","timestamp":"2026-08-08 23:53:26:5326","userId":"6e8408db-8da7-45e7-8f1c-bd165a9624f5"}
+{"level":"http","message":"GET /api/orders?page=1&limit=10 304 - - 20.781 ms","timestamp":"2026-08-08 23:53:26:5326"}
+{"count":0,"level":"info","message":"Wishlist retrieved","timestamp":"2026-08-08 23:53:26:5326","userId":"6e8408db-8da7-45e7-8f1c-bd165a9624f5"}
+{"level":"http","message":"GET /api/wishlist 304 - - 16.410 ms","timestamp":"2026-08-08 23:53:26:5326"}
+{"level":"http","message":"GET /api/products/categories 304 - - 26.289 ms","timestamp":"2026-08-08 23:53:26:5326"}
+{"email":"dayen0938@gmail.com","ip":"::1","level":"info","message":"Authentication successful","method":"GET","path":"/","role":"customer","timestamp":"2026-08-08 23:53:26:5326","userId":"6e8408db-8da7-45e7-8f1c-bd165a9624f5"}
+{"level":"http","message":"GET /api/orders?limit=10 304 - - 26.563 ms","timestamp":"2026-08-08 23:53:26:5326"}
+{"level":"debug","message":"Cache hit: cache:products:list:{\"sortBy\":\"createdAt\",\"sortOrder\":\"desc\",\"search\":\"\",\"page\":1,\"limit\":20}","timestamp":"2026-08-08 23:53:26:5326"}
+{"level":"http","message":"GET /api/products?sortBy=createdAt&sortOrder=desc&search=&page=1&limit=20 304 - - 12.281 ms","timestamp":"2026-08-08 23:53:26:5326"}
+{"level":"http","message":"GET /api/products/categories 304 - - 9.799 ms","timestamp":"2026-08-08 23:53:26:5326"}
+{"level":"http","message":"GET /api/products/featured?limit=8 304 - - 7.227 ms","timestamp":"2026-08-08 23:53:26:5326"}
+{"level":"debug","message":"Cache hit: cache:products:list:{\"sortBy\":\"createdAt\",\"sortOrder\":\"desc\",\"search\":\"\",\"page\":1,\"limit\":20}","timestamp":"2026-08-08 23:53:26:5326"}
+{"level":"http","message":"GET /api/products?sortBy=createdAt&sortOrder=desc&search=&page=1&limit=20 304 - - 4.293 ms","timestamp":"2026-08-08 23:53:26:5326"}
+{"level":"http","message":"GET /api/products/featured?limit=8 304 - - 20.458 ms","timestamp":"2026-08-08 23:53:26:5326"}
+{"level":"http","message":"GET /api/products/featured?limit=8 304 - - 8.371 ms","timestamp":"2026-08-08 23:53:26:5326"}
+{"level":"http","message":"GET /api/products/featured?limit=8 304 - - 8.441 ms","timestamp":"2026-08-08 23:53:26:5326"}
+{"level":"debug","message":"Cache miss: cache:products:list:{\"category\":\"dda359e6-ce92-482c-9ee1-454a26aa980b\",\"sortBy\":\"createdAt\",\"sortOrder\":\"desc\",\"search\":\"\",\"page\":1,\"limit\":20}","timestamp":"2026-08-08 23:53:31:5331"}
+{"level":"http","message":"GET /api/products?category=dda359e6-ce92-482c-9ee1-454a26aa980b&sortBy=createdAt&sortOrder=desc&search=&page=1&limit=20 304 - - 25.917 ms","timestamp":"2026-08-08 23:53:31:5331"}
+{"level":"debug","message":"Cache hit: cache:products:list:{\"category\":\"7e0fb634-5743-44cb-9da6-6324c9117a2a\",\"sortBy\":\"createdAt\",\"sortOrder\":\"desc\",\"search\":\"\",\"page\":1,\"limit\":20}","timestamp":"2026-08-08 23:53:34:5334"}
+{"level":"http","message":"GET /api/products?category=7e0fb634-5743-44cb-9da6-6324c9117a2a&sortBy=createdAt&sortOrder=desc&search=&page=1&limit=20 304 - - 5.322 ms","timestamp":"2026-08-08 23:53:34:5334"}
+{"level":"debug","message":"Cache hit: cache:products:list:{\"category\":\"7e0fb634-5743-44cb-9da6-6324c9117a2a\",\"sortBy\":\"createdAt\",\"sortOrder\":\"desc\",\"search\":\"\",\"page\":1,\"limit\":20}","timestamp":"2026-08-08 23:53:34:5334"}
+{"level":"http","message":"GET /api/products?category=7e0fb634-5743-44cb-9da6-6324c9117a2a&sortBy=createdAt&sortOrder=desc&search=&page=1&limit=20 304 - - 3.321 ms","timestamp":"2026-08-08 23:53:34:5334"}
+{"level":"debug","message":"Cache hit: cache:products:list:{\"category\":\"7e0fb634-5743-44cb-9da6-6324c9117a2a\",\"sortBy\":\"createdAt\",\"sortOrder\":\"desc\",\"search\":\"\",\"page\":1,\"limit\":20}","timestamp":"2026-08-08 23:53:34:5334"}
+{"level":"http","message":"GET /api/products?category=7e0fb634-5743-44cb-9da6-6324c9117a2a&sortBy=createdAt&sortOrder=desc&search=&page=1&limit=20 304 - - 3.192 ms","timestamp":"2026-08-08 23:53:34:5334"}
+{"level":"debug","message":"Cache hit: cache:products:list:{\"category\":\"d7bdbfd7-a2b9-4e91-9c52-f945fe86e5f6\",\"sortBy\":\"createdAt\",\"sortOrder\":\"desc\",\"search\":\"\",\"page\":1,\"limit\":20}","timestamp":"2026-08-08 23:53:35:5335"}
+{"level":"http","message":"GET /api/products?category=d7bdbfd7-a2b9-4e91-9c52-f945fe86e5f6&sortBy=createdAt&sortOrder=desc&search=&page=1&limit=20 304 - - 4.243 ms","timestamp":"2026-08-08 23:53:35:5335"}
+{"level":"debug","message":"Cache hit: cache:products:list:{\"category\":\"d7bdbfd7-a2b9-4e91-9c52-f945fe86e5f6\",\"sortBy\":\"createdAt\",\"sortOrder\":\"desc\",\"search\":\"\",\"page\":1,\"limit\":20}","timestamp":"2026-08-08 23:53:35:5335"}
+{"level":"http","message":"GET /api/products?category=d7bdbfd7-a2b9-4e91-9c52-f945fe86e5f6&sortBy=createdAt&sortOrder=desc&search=&page=1&limit=20 304 - - 3.819 ms","timestamp":"2026-08-08 23:53:35:5335"}
+{"level":"debug","message":"Cache hit: cache:products:list:{\"category\":\"d7bdbfd7-a2b9-4e91-9c52-f945fe86e5f6\",\"sortBy\":\"createdAt\",\"sortOrder\":\"desc\",\"search\":\"\",\"page\":1,\"limit\":20}","timestamp":"2026-08-08 23:53:35:5335"}
+{"level":"http","message":"GET /api/products?category=d7bdbfd7-a2b9-4e91-9c52-f945fe86e5f6&sortBy=createdAt&sortOrder=desc&search=&page=1&limit=20 304 - - 6.050 ms","timestamp":"2026-08-08 23:53:35:5335"}
+{"email":"dayen0938@gmail.com","ip":"::1","level":"info","message":"Authentication successful","method":"POST","path":"/items","role":"customer","timestamp":"2026-08-08 23:53:57:5357","userId":"6e8408db-8da7-45e7-8f1c-bd165a9624f5"}
+{"level":"http","message":"POST /api/cart/items 400 176 - 12.858 ms","timestamp":"2026-08-08 23:53:57:5357"}
+{"email":"dayen0938@gmail.com","ip":"::1","level":"info","message":"Authentication successful","method":"POST","path":"/items","role":"customer","timestamp":"2026-08-08 23:53:57:5357","userId":"6e8408db-8da7-45e7-8f1c-bd165a9624f5"}
+{"level":"http","message":"POST /api/cart/items 400 176 - 9.866 ms","timestamp":"2026-08-08 23:53:57:5357"}
+{"email":"dayen0938@gmail.com","ip":"::1","level":"info","message":"Authentication successful","method":"GET","path":"/profile","role":"customer","timestamp":"2026-08-08 23:55:42:5542","userId":"6e8408db-8da7-45e7-8f1c-bd165a9624f5"}
+{"level":"http","message":"GET /api/auth/profile 200 881 - 31.506 ms","timestamp":"2026-08-08 23:55:42:5542"}
+{"email":"dayen0938@gmail.com","ip":"::1","level":"info","message":"Authentication successful","method":"GET","path":"/profile","role":"customer","timestamp":"2026-08-08 23:55:42:5542","userId":"6e8408db-8da7-45e7-8f1c-bd165a9624f5"}
+{"level":"http","message":"GET /api/auth/profile 200 881 - 15.128 ms","timestamp":"2026-08-08 23:55:42:5542"}
+{"email":"dayen0938@gmail.com","ip":"::1","level":"info","message":"Authentication successful","method":"GET","path":"/","role":"customer","timestamp":"2026-08-08 23:55:42:5542","userId":"6e8408db-8da7-45e7-8f1c-bd165a9624f5"}
+{"level":"http","message":"GET /api/cart 304 - - 23.047 ms","timestamp":"2026-08-08 23:55:42:5542"}
+{"email":"dayen0938@gmail.com","ip":"::1","level":"info","message":"Authentication successful","method":"GET","path":"/","role":"customer","timestamp":"2026-08-08 23:55:43:5543","userId":"6e8408db-8da7-45e7-8f1c-bd165a9624f5"}
+{"level":"http","message":"GET /api/cart 304 - - 18.990 ms","timestamp":"2026-08-08 23:55:43:5543"}
+{"email":"dayen0938@gmail.com","ip":"::1","level":"info","message":"Authentication successful","method":"GET","path":"/","role":"customer","timestamp":"2026-08-08 23:55:43:5543","userId":"6e8408db-8da7-45e7-8f1c-bd165a9624f5"}
+{"count":0,"level":"info","message":"Wishlist retrieved","timestamp":"2026-08-08 23:55:43:5543","userId":"6e8408db-8da7-45e7-8f1c-bd165a9624f5"}
+{"level":"http","message":"GET /api/wishlist 304 - - 16.364 ms","timestamp":"2026-08-08 23:55:43:5543"}
+{"email":"dayen0938@gmail.com","ip":"::1","level":"info","message":"Authentication successful","method":"GET","path":"/","role":"customer","timestamp":"2026-08-08 23:55:43:5543","userId":"6e8408db-8da7-45e7-8f1c-bd165a9624f5"}
+{"count":0,"level":"info","message":"Wishlist retrieved","timestamp":"2026-08-08 23:55:43:5543","userId":"6e8408db-8da7-45e7-8f1c-bd165a9624f5"}
+{"level":"http","message":"GET /api/wishlist 304 - - 18.697 ms","timestamp":"2026-08-08 23:55:43:5543"}
+{"email":"dayen0938@gmail.com","ip":"::1","level":"info","message":"Authentication successful","method":"GET","path":"/","role":"customer","timestamp":"2026-08-08 23:55:43:5543","userId":"6e8408db-8da7-45e7-8f1c-bd165a9624f5"}
+{"level":"http","message":"GET /api/orders?page=1&limit=10 304 - - 23.405 ms","timestamp":"2026-08-08 23:55:43:5543"}
+{"email":"dayen0938@gmail.com","ip":"::1","level":"info","message":"Authentication successful","method":"GET","path":"/","role":"customer","timestamp":"2026-08-08 23:55:44:5544","userId":"6e8408db-8da7-45e7-8f1c-bd165a9624f5"}
+{"level":"http","message":"GET /api/orders?page=1&limit=10 304 - - 18.020 ms","timestamp":"2026-08-08 23:55:44:5544"}
+{"level":"http","message":"GET /api/products/categories 304 - - 23.887 ms","timestamp":"2026-08-08 23:55:44:5544"}
+{"level":"http","message":"GET /api/products/categories 304 - - 16.130 ms","timestamp":"2026-08-08 23:55:45:5545"}
+{"level":"debug","message":"Cache hit: cache:products:list:{\"sortBy\":\"createdAt\",\"sortOrder\":\"desc\",\"search\":\"\",\"page\":1,\"limit\":20}","timestamp":"2026-08-08 23:55:45:5545"}
+{"level":"http","message":"GET /api/products?sortBy=createdAt&sortOrder=desc&search=&page=1&limit=20 304 - - 19.712 ms","timestamp":"2026-08-08 23:55:45:5545"}
+{"level":"debug","message":"Cache hit: cache:products:list:{\"sortBy\":\"createdAt\",\"sortOrder\":\"desc\",\"search\":\"\",\"page\":1,\"limit\":20}","timestamp":"2026-08-08 23:55:45:5545"}
+{"level":"http","message":"GET /api/products?sortBy=createdAt&sortOrder=desc&search=&page=1&limit=20 304 - - 3.027 ms","timestamp":"2026-08-08 23:55:45:5545"}
+{"level":"http","message":"GET /api/products/featured?limit=8 304 - - 7.008 ms","timestamp":"2026-08-08 23:55:45:5545"}
+{"level":"http","message":"GET /api/products/featured?limit=8 304 - - 15.613 ms","timestamp":"2026-08-08 23:55:46:5546"}
+{"level":"debug","message":"Cache hit: cache:products:list:{\"sortBy\":\"createdAt\",\"sortOrder\":\"desc\",\"search\":\"\",\"page\":1,\"limit\":20}","timestamp":"2026-08-08 23:55:46:5546"}
+{"level":"http","message":"GET /api/products?sortBy=createdAt&sortOrder=desc&search=&page=1&limit=20 304 - - 5.343 ms","timestamp":"2026-08-08 23:55:46:5546"}

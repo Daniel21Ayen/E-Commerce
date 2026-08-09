@@ -236,12 +236,12 @@ static cart = {
         .isString().withMessage('Invalid product ID format'),
 
       body('quantity')
-        .optional()
+        .optional({ values: 'falsy' })
         .isInt({ min: 1, max: 999 }).withMessage('Quantity must be between 1 and 999')
         .toInt(),
 
       body('variantId')
-        .optional()
+        .optional({ values: 'falsy' })
         .isString().withMessage('Invalid variant ID format')
     ]
   };
