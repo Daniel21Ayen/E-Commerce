@@ -262,11 +262,10 @@ class App {
     /**
      * Initialize modules
      */
-    async initModules() {
+async initModules() {
         try {
             searchService.init();
             await productService.init();
-            await productService.loadCategories();
             await productService.getFeatured();
 
             if (isAdmin()) {

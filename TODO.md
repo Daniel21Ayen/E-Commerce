@@ -1,9 +1,9 @@
-# FIX TODO - Orders 500 & Cart Validation 400
+# Make Category Filtering Applicable
 
 ## Steps
-- [x] 1. Create DB schema: `prisma db push` (tables missing — `public.users does not exist`)
-- [x] 2. Fix `cartController.js`: `CartController.updateCartTotals` → `this.updateCartTotals` (4 places)
-- [x] 3. Fix `wishlistController.js`: add `variants: true` to product include in `getWishlist`
-- [x] 4. Fix `cartService.js`: `updateCartTotals` writes nonexistent `subtotal` — use `totalPrice`/`finalPrice`
-- [x] 5. Re-seed database: `node src/utils/seedData.js` (4 users, 8 products, 3 orders)
-- [ ] 6. Verify `GET /api/orders` and `POST /api/cart/items` work
+- [x] 1. `frontend/src/js/modules/products.js`: Made filter methods state-only (`setFilter`, `clearFilters`, `applyFilters`, `goToPage`, `applyCategory`) + added `applyCategory(slugOrId)` resolver.
+- [x] 2. `frontend/src/js/app.js` - `navigateTo`/`initPage`: Forward `params` (e.g. `category`) to page renderers.
+- [x] 3. `frontend/src/js/app.js` - `renderProducts`: Render full sidebar filter layout (categories + price + rating + stock), apply category/params, wire all filter events, show count + pagination.
+- [x] 4. Removed duplicate `loadCategories()` call in `initModules` (productService.init already loads categories).
+- [x] 5. `frontend/src/css/products.css`: Verified sidebar filter layout styles exist (single non-duplicated block).
+- [x] 6. Verified: `npm run build` passes with no errors.

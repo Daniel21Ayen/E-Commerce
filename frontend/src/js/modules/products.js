@@ -163,15 +163,14 @@ class ProductService {
     }
   }
 
-  /**
-   * Set filter
+/**
+   * Set filter (updates state only; caller triggers loadProducts)
    */
   setFilter(key, value) {
     this.filters[key] = value;
     if (key !== 'page') {
       this.filters.page = 1;
     }
-    this.loadProducts();
   }
 
   /**
@@ -181,8 +180,8 @@ class ProductService {
     return { ...this.filters };
   }
 
-  /**
-   * Clear all filters
+/**
+   * Clear all filters (state only; caller triggers loadProducts/render)
    */
   clearFilters() {
     this.filters = {
@@ -197,23 +196,20 @@ class ProductService {
       page: 1,
       limit: 20
     };
-    this.loadProducts();
   }
 
   /**
-   * Apply filters
+   * Apply filters (state only; caller triggers loadProducts/render)
    */
   applyFilters(filters) {
     this.filters = { ...this.filters, ...filters, page: 1 };
-    this.loadProducts();
   }
 
   /**
-   * Go to page
+   * Go to page (state only; caller triggers loadProducts/render)
    */
   goToPage(page) {
     this.filters.page = page;
-    this.loadProducts();
   }
 
   /**
@@ -237,8 +233,8 @@ class ProductService {
     return this.categories.find(c => c.slug === slug);
   }
 
-  /**
-   * Apply a category filter by slug or id
+/**
+   * Apply a category filter by slug or id (state only; caller triggers render)
    * Resolves slug -> category id so the backend filter works correctly.
    */
   applyCategory(value) {
@@ -253,7 +249,6 @@ class ProductService {
       this.filters.category = category ? category.id : value;
     }
     this.filters.page = 1;
-    return this.loadProducts();
   }
 
   /**
