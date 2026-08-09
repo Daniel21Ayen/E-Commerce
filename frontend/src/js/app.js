@@ -628,10 +628,13 @@ class App {
                 return;
             }
 
+// Get navigation params (set via navigateTo) so renderers can react
+            const params = (window.history.state && window.history.state.params) || {};
+
             // Get the page handler
             const handler = this.pageHandlers[page];
             if (handler) {
-                await handler(container);
+                await handler(container, params);
             } else {
                 await this.renderNotFound(container);
             }
@@ -868,43 +871,161 @@ class App {
         }
     }
 
-    /**
+/**
      * Render Products Page
      */
-    async renderProducts(container) {
+    async renderProducts(container, params = {}) {
         try {
-            const result = await productService.loadProducts();
-            const products = result?.products || [];
+            // Apply navigation category param (e.g. from home "Shop by Category")
+            if (params && params.category) {
+                await productService.applyCategory(params.category);
+            }
 
-            container.innerHTML = `
-                <div class="products-page fade-in">
-                    <div class="section-header">
-                        <h1>All Products</h1>
-                        <div class="filters">
-                            <select id="sortProducts" class="form-control">
-                                <option value="createdAt:desc">Newest</option>
-                                <option value="price:asc">Price: Low to High</option>
-                                <option value="price:desc">Price: High to Low</option>
-                                <option value="salesCount:desc">Best Selling</option>
-                                <option value="averageRating:desc">Highest Rated</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="products-grid" id="productsGrid">
-                        ${products && products.length > 0
-                            ? products.map(p => this.renderProductCard(p)).join('')
-                            : `
-                                <div class="empty-state" style="grid-column:1/-1;text-align:center;padding:60px 0;">
-                                    <i class="fas fa-box-open" style="font-size:48px;color:var(--gray-400);"></i>
-                                    <h3>No products found</h3>
-                                    <p class="text-muted">Try adjusting your filters or search terms</p>
-                                    <a href="/products" class="btn btn-primary" data-page="products">Clear Filters</a>
+            const filters = productService.getFilters();
+            const categories = productService.getCategories();
+
+            // Build category filter list (top-level with subcategories)
+            const activeCategoryId = filters.category;
+            const categoryTree = (categories || []).filter(c => !c.parentId);
+
+            const categoryHTML = `
+                <div class="filter-section">
+                    <h4>Categories</h4>
+                    <div class="category-filter-list">
+                        <a href="/products" class="category-option ${!activeCategoryId ? 'active' : ''}"
+                           data-category="all" data-page="products">All Categories</a>
+                        ${categoryTree.map(cat => {
+                            const active = activeCategoryId === cat.id;
+                            const subCats = (cat.children || []);
+                            return `
+                                <div class="category-group">
+                                    <a href="/products" class="category-option ${active ? 'active' : ''}"
+                                       data-category="${cat.id}" data-page="products">
+                                        <span>${cat.iconUrl || '📦'} ${cat.name}</span>
+                                        <span class="count">${cat._count?.products || 0}</span>
+                                    </a>
+                                    ${subCats.length > 0 ? `
+                                        <div class="subcategory-list">
+                                            ${subCats.map(sub => {
+                                                const subActive = activeCategoryId === sub.id;
+                                                return `
+                                                    <a href="/products" class="category-option sub ${subActive ? 'active' : ''}"
+                                                       data-category="${sub.id}" data-page="products">
+                                                        <span>${sub.name}</span>
+                                                        <span class="count">${sub._count?.products || 0}</span>
+                                                    </a>
+                                                `;
+                                            }).join('')}
+                                        </div>
+                                    ` : ''}
                                 </div>
-                            `
-                        }
+                            `;
+                        }).join('')}
                     </div>
                 </div>
             `;
+
+            const result = await productService.loadProducts();
+            const products = result?.products || [];
+            const pagination = result?.pagination || null;
+
+            container.innerHTML = `
+                <div class="products-page fade-in">
+                    <div class="products-layout">
+                        <!-- Sidebar Filters -->
+                        <aside class="filters-sidebar">
+                            ${categoryHTML}
+
+                            <!-- Price Range -->
+                            <div class="filter-section">
+                                <h4>Price</h4>
+                                <div class="price-inputs">
+                                    <input type="number" id="filterMinPrice" class="form-control" placeholder="Min" min="0" step="0.01" value="${filters.minPrice || ''}" />
+                                    <input type="number" id="filterMaxPrice" class="form-control" placeholder="Max" min="0" step="0.01" value="${filters.maxPrice || ''}" />
+                                </div>
+                            </div>
+
+                            <!-- Rating -->
+                            <div class="filter-section">
+                                <h4>Rating</h4>
+                                <div class="rating-filter">
+                                    ${[4, 3, 2, 1].map(r => `
+                                        <label class="filter-option">
+                                            <input type="radio" name="filterRating" value="${r}" ${filters.rating == r ? 'checked' : ''} />
+                                            <span class="stars">${this.renderStars(r)}</span>
+                                            <span class="count">${r}+ &amp; up</span>
+                                        </label>
+                                    `).join('')}
+                                    <label class="filter-option">
+                                        <input type="radio" name="filterRating" value="" ${!filters.rating ? 'checked' : ''} />
+                                        <span>Any rating</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Availability -->
+                            <div class="filter-section">
+                                <h4>Availability</h4>
+                                <label class="filter-option">
+                                    <input type="checkbox" id="filterInStock" ${filters.inStock ? 'checked' : ''} />
+                                    <span>In Stock Only</span>
+                                </label>
+                            </div>
+
+                            <div class="filter-actions">
+                                <button class="btn btn-primary" id="applyFiltersBtn">Apply Filters</button>
+                                <button class="btn btn-outline-secondary" id="clearFiltersBtn">Clear</button>
+                            </div>
+                        </aside>
+
+                        <!-- Products Column -->
+                        <div class="products-column">
+                            <div class="section-header">
+                                <h1>All Products</h1>
+                                <div class="filters">
+                                    <select id="sortProducts" class="form-control">
+                                        <option value="createdAt:desc" ${filters.sortBy === 'createdAt' ? 'selected' : ''}>Newest</option>
+                                        <option value="price:asc" ${filters.sortBy === 'price' && filters.sortOrder === 'asc' ? 'selected' : ''}>Price: Low to High</option>
+                                        <option value="price:desc" ${filters.sortBy === 'price' && filters.sortOrder === 'desc' ? 'selected' : ''}>Price: High to Low</option>
+                                        <option value="salesCount:desc" ${filters.sortBy === 'salesCount' ? 'selected' : ''}>Best Selling</option>
+                                        <option value="averageRating:desc" ${filters.sortBy === 'averageRating' ? 'selected' : ''}>Highest Rated</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="products-count">
+                                Showing ${products.length} of ${pagination?.total || 0} results
+                            </div>
+
+                            <div class="products-grid" id="productsGrid">
+                                ${products && products.length > 0
+                                    ? products.map(p => this.renderProductCard(p)).join('')
+                                    : `
+                                        <div class="empty-state" style="grid-column:1/-1;text-align:center;padding:60px 0;">
+                                            <i class="fas fa-box-open" style="font-size:48px;color:var(--gray-400);"></i>
+                                            <h3>No products found</h3>
+                                            <p class="text-muted">Try adjusting your filters or search terms</p>
+                                            <button class="btn btn-primary" id="clearFiltersBtn2">Clear Filters</button>
+                                        </div>
+                                    `
+                                }
+                            </div>
+
+                            ${this.renderPagination(pagination)}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Wire up category filter clicks
+            container.querySelectorAll('.category-option').forEach(el => {
+                el.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const category = el.dataset.category;
+                    productService.applyCategory(category);
+                    this.renderProducts(container);
+                });
+            });
 
             // Sort handler
             const sortSelect = container.querySelector('#sortProducts');
@@ -917,6 +1038,46 @@ class App {
                 });
             }
 
+            // Apply filters handler
+            const applyBtn = container.querySelector('#applyFiltersBtn');
+            if (applyBtn) {
+                applyBtn.addEventListener('click', () => {
+                    const minPrice = container.querySelector('#filterMinPrice')?.value;
+                    const maxPrice = container.querySelector('#filterMaxPrice')?.value;
+                    const rating = container.querySelector('input[name="filterRating"]:checked')?.value;
+                    const inStock = container.querySelector('#filterInStock')?.checked;
+
+                    productService.applyFilters({
+                        minPrice: minPrice ? parseFloat(minPrice) : null,
+                        maxPrice: maxPrice ? parseFloat(maxPrice) : null,
+                        rating: rating ? parseInt(rating) : null,
+                        inStock: inStock ? 'true' : null
+                    });
+                    this.renderProducts(container);
+                });
+            }
+
+            // Clear filters handlers
+            const clearHandlers = [container.querySelector('#clearFiltersBtn'), container.querySelector('#clearFiltersBtn2')];
+            clearHandlers.forEach(btn => {
+                if (btn) {
+                    btn.addEventListener('click', () => {
+                        productService.clearFilters();
+                        this.renderProducts(container);
+                    });
+                }
+            });
+
+            // Pagination handler
+            container.querySelectorAll('[data-page-number]').forEach(el => {
+                el.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const page = parseInt(el.dataset.pageNumber);
+                    productService.goToPage(page);
+                    this.renderProducts(container);
+                });
+            });
+
         } catch (error) {
             console.error('Error loading products:', error);
             container.innerHTML = `
@@ -927,6 +1088,26 @@ class App {
                 </div>
             `;
         }
+    }
+
+    /**
+     * Render pagination controls
+     */
+    renderPagination(pagination) {
+        if (!pagination || pagination.pages <= 1) return '';
+        const { currentPage, pages } = pagination;
+        let html = '<div class="pagination">';
+        if (currentPage > 1) {
+            html += `<button class="btn btn-outline" data-page-number="${currentPage - 1}">Prev</button>`;
+        }
+        for (let i = 1; i <= pages; i++) {
+            html += `<button class="btn ${i === currentPage ? 'btn-primary' : 'btn-outline'}" data-page-number="${i}">${i}</button>`;
+        }
+        if (currentPage < pages) {
+            html += `<button class="btn btn-outline" data-page-number="${currentPage + 1}">Next</button>`;
+        }
+        html += '</div>';
+        return html;
     }
 
     /**

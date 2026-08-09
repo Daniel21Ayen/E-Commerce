@@ -230,11 +230,30 @@ class ProductService {
     return this.categories.find(c => c.id === id);
   }
 
-  /**
+/**
    * Get category by slug
    */
   getCategoryBySlug(slug) {
     return this.categories.find(c => c.slug === slug);
+  }
+
+  /**
+   * Apply a category filter by slug or id
+   * Resolves slug -> category id so the backend filter works correctly.
+   */
+  applyCategory(value) {
+    if (!value || value === 'all') {
+      this.filters.category = null;
+    } else {
+      const isUuid = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(String(value));
+      const category = isUuid
+        ? this.getCategory(value)
+        : this.getCategoryBySlug(value);
+
+      this.filters.category = category ? category.id : value;
+    }
+    this.filters.page = 1;
+    return this.loadProducts();
   }
 
   /**
